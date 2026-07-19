@@ -8,10 +8,14 @@ Team lab project for HICT32022. Built incrementally week by week.
 - **GET `/dashboard`** — protected route, requires a valid `Authorization: Bearer <token>` header (Week 4)
 
 ## Setup
+
 ```bash
 npm install
 node server.js
 ```
+
 Server runs on `http://localhost:3000`.
 
 ## Test login (Thunder Client / curl)
+
+Login:
