@@ -19,3 +19,21 @@ Server runs on `http://localhost:3000`.
 ## Test login (Thunder Client / curl)
 
 Login:
+```
+POST /login
+{ "username": "kamal", "password": "1234" }
+```
+
+Copy the returned `token`, then send:
+```
+GET /dashboard
+Authorization: Bearer <token>
+```
+
+## Structure
+
+```
+data.js             — mock users array
+middleware/auth.js  — JWT verification middleware
+server.js           — Express app, routes
+```
