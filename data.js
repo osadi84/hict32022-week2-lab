@@ -1,7 +1,6 @@
 const users = [
-    { id: 1, name: "Deeghayu Adhikari", role: "Admin" },
-    { id: 2, name: "Student", role: "User" }
+    { id: 1, username: 'kamal',  password: '1234', role: 'admin'   },
+    { id: 2, username: 'nimali', password: 'abcd', role: 'student' }
 ];
 
-// This line allows other files to use this data (Code Reuse!)
 module.exports = users;
