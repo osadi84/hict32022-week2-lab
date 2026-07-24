@@ -2,22 +2,52 @@ const jwt = require('jsonwebtoken');
 
 const SECRET_KEY = 'hict32022-super-secret';
 
-function verifyToken(req, res, next) {
-    const authHeader = req.headers['authorization'];
 
-    if (!authHeader) {
-        return res.status(401).json({ message: 'No token provided. Please log in.' });
+
+function verifyToken(req,res,next){
+
+
+    const token = req.headers.authorization;
+
+
+    if(!token){
+
+        return res.status(401).json({
+            message:"Token required"
+        });
+
     }
 
-    const token = authHeader.split(' ')[1];
 
-    try {
-        const decoded = jwt.verify(token, SECRET_KEY);
+
+    try{
+
+        const decoded =
+        jwt.verify(
+            token.replace("Bearer ",""),
+            SECRET_KEY
+        );
+
+
         req.user = decoded;
+
+
         next();
-    } catch (error) {
-        return res.status(403).json({ message: 'Invalid or expired token.' });
+
+
     }
+    catch(error){
+
+        res.status(403).json({
+            message:"Invalid token"
+        });
+
+    }
+
+
 }
 
-module.exports = { verifyToken, SECRET_KEY };
+
+module.exports = {
+    verifyToken
+};
